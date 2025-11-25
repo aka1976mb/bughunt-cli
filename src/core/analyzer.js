@@ -1,0 +1,1 @@
+console.log('Analyzer core functionality.');

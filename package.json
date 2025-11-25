@@ -1,0 +1,13 @@
+{
+  "name": "bughunt-cli",
+  "version": "1.0.0",
+  "description": "A comprehensive command-line interface tool for bug hunting, penetration testing, error resolution, and DevOps monitoring.",
+  "main": "index.js",
+  "type": "commonjs",
+  "dependencies": {
+    "chalk": "^4.1.2",
+    "commander": "^14.0.2",
+    "ejs": "^3.1.10",
+    "express": "^5.1.0"
+  }
+}

@@ -1,0 +1,9 @@
+INFO: User logged in.
+WARN: Disk space low.
+ERROR: Database connection failed.
+INFO: Data processed.
+ERROR: API request timed out.
+DEBUG: Debug message.
+WARN: Cache refresh failed.
+INFO: User logged out.
+ERROR: Unauthorized access attempt.
