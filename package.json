@@ -3,11 +3,28 @@
   "version": "1.0.0",
   "description": "A comprehensive command-line interface tool for bug hunting, penetration testing, error resolution, and DevOps monitoring.",
   "main": "index.js",
+  "scripts": {
+    "test": "mocha tests/**/*.test.js"
+  },
   "type": "commonjs",
   "dependencies": {
+    "axios": "^1.13.2",
     "chalk": "^4.1.2",
     "commander": "^14.0.2",
     "ejs": "^3.1.10",
     "express": "^5.1.0"
-  }
+  },
+  "devDependencies": {
+    "chai": "^6.2.1",
+    "mocha": "^11.7.5"
+  },
+  "bin": {
+    "bughunt-cli": "bin/bughunt.js"
+  },
+  "directories": {
+    "test": "tests"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
 }

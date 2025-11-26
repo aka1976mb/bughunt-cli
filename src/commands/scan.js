@@ -1,5 +1,6 @@
 const net = require('net');
 const chalk = require('chalk');
+const { detectTechnology } = require('../core/scanner');
 
 const wellKnownPorts = {
   21: 'FTP',
@@ -33,41 +34,51 @@ function parsePorts(ports) {
   }
 }
 
-function scan(options) {
-  const { target, ports } = options;
-  const portList = parsePorts(ports);
+async function scan(options) {
+  const { target, ports, tech } = options;
 
-  console.log(chalk.yellow(`Scanning ${target} for specified ports...`));
+  if (tech) {
+    // Assume target is a URL for technology detection
+    await detectTechnology(target);
+  }
 
-  portList.forEach(port => {
-    const socket = new net.Socket();
+  if (ports) {
+    const portList = parsePorts(ports);
+    console.log(chalk.yellow(`\nScanning ${target} for specified ports...`));
 
-    socket.setTimeout(1000);
+    portList.forEach(port => {
+      const socket = new net.Socket();
+      socket.setTimeout(1000);
 
-    socket.on('connect', () => {
-      const service = wellKnownPorts[port] || 'Unknown';
-      console.log(chalk.green(`Port ${port}: Open (${service})`));
-      socket.destroy();
+      socket.on('connect', () => {
+        const service = wellKnownPorts[port] || 'Unknown';
+        console.log(chalk.green(`Port ${port}: Open (${service})`));
+        socket.destroy();
+      });
+
+      socket.on('timeout', () => {
+        socket.destroy();
+      });
+
+      socket.on('error', (err) => {
+        if (err.code === 'ECONNREFUSED') {
+          // This is expected for closed ports, so we don't log it.
+        } else if (err.code === 'EHOSTUNREACH') {
+          console.error(chalk.red(`Error: Host ${target} is unreachable.`));
+          process.exit(1);
+        } else {
+          // console.error(chalk.red(`Port ${port}: Error - ${err.message}`));
+        }
+        socket.destroy();
+      });
+
+      socket.connect(port, target);
     });
-
-    socket.on('timeout', () => {
-      socket.destroy();
-    });
-
-    socket.on('error', (err) => {
-      if (err.code === 'ECONNREFUSED') {
-        // This is expected for closed ports, so we don't log it.
-      } else if (err.code === 'EHOSTUNREACH') {
-        console.error(chalk.red(`Error: Host ${target} is unreachable.`));
-        process.exit(1); // Exit if the host is unreachable
-      } else {
-        console.error(chalk.red(`Port ${port}: Error - ${err.message}`));
-      }
-      socket.destroy();
-    });
-
-    socket.connect(port, target);
-  });
+  }
+  
+  if (!ports && !tech) {
+      console.log(chalk.red('You must specify ports to scan or use the --tech flag for technology detection.'));
+  }
 }
 
 module.exports = scan;

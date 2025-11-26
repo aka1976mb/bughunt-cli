@@ -7,17 +7,51 @@
     <style>
         body { font-family: Arial, sans-serif; margin: 20px; background-color: #f4f4f4; color: #333; }
         h1 { color: #333; }
-        .container { background-color: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
-        .footer { margin-top: 20px; font-size: 0.8em; color: #666; }
+        .container { background-color: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        .footer { margin-top: 20px; font-size: 0.8em; color: #666; text-align: center; }
+        .section-title { color: #0056b3; margin-top: 30px; border-bottom: 1px solid #eee; padding-bottom: 5px; }
+        .data-item { background-color: #e9e9e9; padding: 10px; border-radius: 5px; margin-bottom: 10px; }
     </style>
 </head>
 <body>
     <div class="container">
         <h1>Bughunt Dashboard</h1>
         <p>Welcome to the Bughunt CLI web-based monitoring dashboard!</p>
-        <p>This is a basic placeholder. More features will be added soon.</p>
         <p>Dashboard running on port: <%= port %></p>
     </div>
+
+    <div class="container">
+        <h2 class="section-title">Recent Scan Results</h2>
+        <% if (scanResults && scanResults.length > 0) { %>
+            <% scanResults.forEach(result => { %>
+                <div class="data-item">
+                    <strong>Target:</strong> <%= result.target %><br>
+                    <strong>Open Ports:</strong> <%= result.openPorts.join(', ') %><br>
+                    <strong>Technologies:</strong> <%= result.technologies.join(', ') %>
+                </div>
+            <% }); %>
+        <% } else { %>
+            <p>No recent scan results to display.</p>
+        <% } %>
+    </div>
+
+    <div class="container">
+        <h2 class="section-title">Recent Analysis Summaries</h2>
+        <% if (analysisSummaries && analysisSummaries.length > 0) { %>
+            <% analysisSummaries.forEach(summary => { %>
+                <div class="data-item">
+                    <strong>File:</strong> <%= summary.file %><br>
+                    <strong>INFO:</strong> <%= summary.INFO %>, 
+                    <strong>WARN:</strong> <%= summary.WARN %>, 
+                    <strong>ERROR:</strong> <%= summary.ERROR %>, 
+                    <strong>DEBUG:</strong> <%= summary.DEBUG %>
+                </div>
+            <% }); %>
+        <% } else { %>
+            <p>No recent analysis summaries to display.</p>
+        <% } %>
+    </div>
+
     <div class="footer">
         <p>&copy; <%= new Date().getFullYear() %> Bughunt CLI</p>
     </div>

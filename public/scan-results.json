@@ -1,0 +1,12 @@
+[
+  {
+    "target": "localhost",
+    "openPorts": [80, 443],
+    "technologies": ["Apache/2.4.1 (Unix)", "PHP/7.4.2"]
+  },
+  {
+    "target": "example.com",
+    "openPorts": [80],
+    "technologies": ["nginx/1.18.0"]
+  }
+]

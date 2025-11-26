@@ -10,7 +10,8 @@ program
 program.command('scan')
   .description('Perform security scanning')
   .requiredOption('-t, --target <host>', 'Target host to scan')
-  .option('-p, --ports <range>', 'Port range to scan (e.g., 1-1024) or comma-separated list (e.g., 80,443)', '1-1024')
+  .option('-p, --ports <range>', 'Port range to scan (e.g., 1-1024) or comma-separated list (e.g., 80,443)')
+  .option('--tech', 'Perform technology detection')
   .action((options) => {
     require('../src/commands/scan')(options);
   });
@@ -28,6 +29,7 @@ program.command('analyze')
   .requiredOption('-f, --file <path>', 'Path to the log file to analyze')
   .option('-k, --keyword <word>', 'Keyword to search for in the log file')
   .option('-l, --level <level>', 'Log level to filter by (e.g., INFO, WARN, ERROR)')
+  .option('--summary', 'Display a summary of log levels')
   .action((options) => {
     require('../src/commands/analyze')(options);
   });

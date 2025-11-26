@@ -1,0 +1,16 @@
+[
+  {
+    "file": "log1.log",
+    "INFO": 15,
+    "WARN": 3,
+    "ERROR": 1,
+    "DEBUG": 20
+  },
+  {
+    "file": "log2.log",
+    "INFO": 10,
+    "WARN": 5,
+    "ERROR": 2,
+    "DEBUG": 10
+  }
+]
