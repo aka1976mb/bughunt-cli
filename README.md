@@ -1,14 +1,96 @@
-[License](https://img.shields.io/badge/license-MIT-yellow)
-**Bughunt CLI** is a powerful command-line interface tool designed to streamline the bug hunting, analysis, and resolution process. From comprehensive security scanning and vulnerability assessment to detailed error tracking and real-time monitoring, Bughunt CLI provides all the essential tools for identifying, diagnosing, and fixing issues efficiently.## 🚀 Features### 🔍 Security Scanning- **Port Scanning**: Comprehensive port and service detection- **Vulnerability Assessment**: Automated security testing- **Technology Detection**: Identify underlying technologies- **Security Headers Analysis**: Check for missing security headers- **Common Vulnerability Tests**: Path traversal, XSS, SQL injection tests### 👥 User & IP Tracking
-Track and analyze user activities and IP addresses to identify suspicious behavior, uncover potential attack vectors, and pinpoint the origin of issues related to user interaction.
-- **Real-time Activity Monitoring**: Track user sessions and actions
-- **Detailed User Activity Logging**: Comprehensive logging of user actions for in-depth analysis
-- **Geolocation Analysis**: Map IP addresses to locations
-- **Suspicious Activity Detection**: Automatic flagging of malicious behavior
-- **Session Management**: Monitor user sessions and patterns
-- **Comprehensive Logging**: Detailed activity logs for analysis### 🛠️ Error Resolution- **Log Analysis**: Parse and analyze application logs- **Pattern Detection**: Identify common error patterns- **Automated Solutions**: Get recommended fixes for detected issues- **Real-time Monitoring**: Live log monitoring with alerts- **Reporting**: Generate detailed error analysis reports### 📊 DevOps Monitoring
-Crucial for understanding the operational health of your applications and pinpointing performance bottlenecks or system-level issues that contribute to bugs.
-- **Real-time Dashboard**: Web-based monitoring interface
-- **Performance Metrics**: Track system performance
-- **Alert System**: Customizable alerts for security events
-- **Report Generation**: PDF, HTML, JSON, and console reports## 🛠️ Installation### Prerequisites- Node.js 18.0.0 or higher- npm or yarn package manager### Quick Install```bash# Clone the repositorygit clone https://github.com/aka1976mb/bughunt-cli.gitcd bughunt-cli# Install dependenciesnpm install# Install globally for CLI accessnpm install -g .
+Got it 👍 — here’s a **rewritten README** for your `bughunt-cli` project that’s cleaner, more engaging, and developer‑friendly. I’ve kept all the technical details but improved structure, readability, and tone:
+
+---
+
+# 🐞 bughunt-cli
+
+A powerful **command-line toolkit** for bug hunting, penetration testing, error resolution, and DevOps monitoring.  
+Designed for security researchers, developers, and DevOps engineers who need fast, reliable insights directly from the terminal.
+
+---
+
+## ✨ Features
+
+### 🔐 Security Scanning
+- Detect open ports and running services  
+- Automated vulnerability checks  
+- Technology stack detection  
+- Security headers analysis  
+- Tests for common issues: Path Traversal, XSS, SQL Injection  
+
+### 👥 User & IP Tracking
+- Real-time activity monitoring  
+- Detailed user activity logs  
+- Geolocation analysis  
+- Suspicious activity detection  
+- Session management with comprehensive logging  
+
+### ⚡ Error Resolution
+- Parse and analyze logs  
+- Detect recurring error patterns  
+- Automated fix recommendations  
+- Real-time monitoring with alerts  
+- Generate detailed error reports  
+
+### 📊 DevOps Monitoring
+- Real-time dashboard for system health  
+- Performance metrics tracking  
+- Customizable alert system  
+- Export reports in **PDF, HTML, JSON, or console output**  
+
+---
+
+## 🛠️ Installation
+
+### Prerequisites
+- Node.js **v18+**  
+- npm or yarn  
+
+### Quick Setup
+```bash
+# Clone the repository
+git clone https://github.com/aka1976mb/bughunt-cli.git
+cd bughunt-cli
+
+# Install dependencies
+npm install
+
+# Install globally for CLI access
+npm install -g .
+```
+
+---
+
+## 🚀 Usage
+
+Run `bughunt-cli` from your terminal to access all features.  
+Example:
+```bash
+bughunt-cli scan --url https://example.com
+```
+
+---
+
+## 📂 Repository Info
+- **License:** MIT  
+- **Languages:** JavaScript (88.2%), EJS (11.8%)  
+- **Status:** Early development — no releases yet  
+- **Community:** 1 star ⭐ | 0 forks | 0 watchers  
+
+---
+
+## 🤝 Contributing
+Contributions are welcome!  
+- Fork the repo  
+- Create a feature branch  
+- Submit a pull request  
+
+---
+
+## 📜 License
+This project is licensed under the **MIT License**.  
+
+---
+
+👉 This version makes the README more **developer-friendly** and polished.  
+Would you like me to also add a **“Quick Commands Cheat Sheet” section** (like common CLI commands for scanning, monitoring, etc.) so new users can get started even faster?
