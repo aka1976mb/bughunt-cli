@@ -1,6 +1,4 @@
-Got it 👍 — here’s a **rewritten README** for your `bughunt-cli` project that’s cleaner, more engaging, and developer‑friendly. I’ve kept all the technical details but improved structure, readability, and tone:
 
----
 
 # 🐞 bughunt-cli
 
