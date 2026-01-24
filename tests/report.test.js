@@ -13,7 +13,7 @@ describe('Report Command', () => {
   });
 
   it('should generate a text report and save it to a file', (done) => {
-    exec(`node bin/bughunt.js report -i analysis_results.txt -o ${outputReportFile}`, (error, stdout, stderr) => {
+    exec(`node bin/bughunt.js report -i tests/analysis_results.txt -o ${outputReportFile}`, (error, stdout, stderr) => {
       expect(error).to.be.null;
       expect(stderr).to.be.empty;
       expect(stdout).to.include(`Report successfully generated and saved to ${outputReportFile}`);
@@ -22,7 +22,9 @@ describe('Report Command', () => {
       expect(fs.existsSync(outputReportFile)).to.be.true;
       const reportContent = fs.readFileSync(outputReportFile, 'utf8');
       expect(reportContent).to.include('--- BUXHUNT CLI Report ---');
-      expect(reportContent).to.include('--- Analysis Results for test.log ---');
+      expect(reportContent).to.include('Generated on:');
+      expect(reportContent).to.include('--- Input Content ---');
+      expect(reportContent).to.include('This is a dummy analysis result.');
 
       done();
     });

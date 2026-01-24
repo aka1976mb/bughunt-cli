@@ -16,7 +16,7 @@
   },
   "devDependencies": {
     "chai": "^6.2.1",
-    "mocha": "^11.7.5"
+    "mocha": "^11.3.0"
   },
   "bin": {
     "bughunt-cli": "bin/bughunt.js"

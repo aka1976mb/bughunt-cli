@@ -1,5 +1,6 @@
 const fs = require('fs');
 const chalk = require('chalk');
+const { generateJsonReport } = require('../core/reporter');
 
 function generateTextReport(inputContent) {
   let report = chalk.bold.underline('--- BUXHUNT CLI Report ---\n\n');
@@ -25,11 +26,11 @@ function report(options) {
     case 'text':
       generatedReport = generateTextReport(inputContent);
       break;
-    // case 'json':
-    //   generatedReport = generateJsonReport(inputContent); // Placeholder for future JSON support
-    //   break;
+    case 'json':
+      generatedReport = generateJsonReport(inputContent);
+      break;
     default:
-      console.error(chalk.red(`Error: Unsupported report format "${format}". Only "text" is supported for now.`));
+      console.error(chalk.red(`Error: Unsupported report format "${format}". Only "text" and "json" are supported.`));
       process.exit(1);
   }
 

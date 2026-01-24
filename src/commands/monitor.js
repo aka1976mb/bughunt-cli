@@ -1,4 +1,5 @@
 const chalk = require('chalk');
+const { trackUserActivity } = require('../core/tracker');
 
 function monitor(options) {
   let { interval, duration } = options;
@@ -14,7 +15,11 @@ function monitor(options) {
     const currentTime = Date.now();
     const elapsedTime = currentTime - startTime;
 
-    console.log(chalk.cyan(`[${new Date().toLocaleTimeString()}] Monitoring event ${++count}`));
+    const eventMessage = `Monitoring event ${++count}`;
+    console.log(chalk.cyan(`[${new Date().toLocaleTimeString()}] ${eventMessage}`));
+    
+    // Track the monitoring event
+    trackUserActivity('system', `Monitor: ${eventMessage}`);
 
     if (duration !== 0 && elapsedTime >= duration) {
       console.log(chalk.blue('Monitoring duration reached. Stopping monitoring.'));
